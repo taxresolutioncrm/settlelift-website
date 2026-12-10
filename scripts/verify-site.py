@@ -143,7 +143,9 @@ for rel,view in feature_views.items():
  assert svg.startswith('<svg ') and svg.strip().endswith('</svg>'),(view,'Invalid SVG wrapper')
  assert 'NOT A LIVE CRM CAPTURE' not in svg,(view,'Obtrusive bottom disclaimer banner returned')
  assert 'y="715"' not in svg and 'viewBox="0 0 1080 710"' in svg,(view,'Product artwork footer not removed')
- assert 'not a live CRM capture' in page_text.lower(),(rel,'Keep truthful image context in accessible alt text, not footer')
+ preview_tags=re.findall(r'<img\\b[^>]*>',page_text,re.I)
+ preview_alts=[re.search(r'\\balt="([^"]*)"',tag,re.I) for tag in preview_tags if '/assets/product-view-'+view+'.svg' in tag]
+ assert preview_alts and all(m and 'not a live crm capture' in m.group(1).lower() for m in preview_alts),(rel,'Keep truthful image context in accessible alt text, not footer')
  assert '{e(sub)}' not in svg and 'fill="2"' not in svg,(view,'Unrendered templating in SVG')
 platform=(root/'platform/index.html').read_text()
 assert 'sl-platform-links-nav' in platform and 'sl-platform-links-intro' in platform, 'New Platform section missing'
