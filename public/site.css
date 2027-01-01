@@ -216,3 +216,20 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 @keyframes sl-interior-grid{to{background-position:42px 42px}}
 @keyframes sl-interior-ring{to{transform:translate(-35px,-25px) rotate(18deg)}}
 @keyframes sl-conversation-sweep{to{transform:rotate(360deg)}}
+
+
+/* Real-asset hero: no fabricated CRM UI */
+.sl-opening-real{background:linear-gradient(135deg,#f9fcff 0%,#edf5ff 58%,#e6f1ff 100%)!important;padding-bottom:0!important}
+.sl-opening-real>.sl-container{width:min(1320px,calc(100% - 96px));padding-top:34px}
+.sl-real-hero{display:grid;grid-template-columns:minmax(360px,.72fr) minmax(560px,1.28fr);align-items:center;gap:clamp(30px,5vw,82px);min-height:620px;padding:46px 0 52px}
+.sl-real-copy{position:relative;z-index:2}
+.sl-real-copy h1{font-size:clamp(58px,6.2vw,94px)!important;line-height:.96!important;letter-spacing:-.085em!important;margin:0 0 26px!important}
+.sl-real-copy h1 span,.sl-real-copy h1 em{display:block}.sl-real-copy h1 em{font-style:normal;background:linear-gradient(100deg,#1764e9,#23a9e9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sl-real-crm-hero{position:relative;margin:0;background:#fff;border:1px solid #c8dced;border-radius:18px;padding:13px;box-shadow:0 32px 80px rgba(12,50,90,.2);transform:rotate(1.2deg);transition:transform .45s ease,box-shadow .45s ease}
+.sl-real-crm-hero:hover{transform:rotate(0) translateY(-7px);box-shadow:0 40px 95px rgba(12,50,90,.25)}
+.sl-real-crm-hero:before{content:"";position:absolute;inset:-30px -45px;background:radial-gradient(ellipse,rgba(61,151,255,.25),transparent 68%);z-index:-1;filter:blur(12px)}
+.sl-real-crm-label{display:flex;justify-content:space-between;gap:12px;padding:7px 5px 11px;color:#7893ad;font-size:8px;font-weight:900;letter-spacing:.1em}
+.sl-real-crm-hero img{display:block;width:100%;height:auto;border:1px solid #e0ebf5;border-radius:10px}
+.sl-real-crm-hero figcaption{padding:10px 5px 0;color:#7893ad;font-size:10px}
+@media(max-width:1050px){.sl-opening-real>.sl-container{width:min(900px,calc(100% - 48px))}.sl-real-hero{grid-template-columns:1fr;gap:25px}.sl-real-copy{text-align:center}.sl-real-copy h1,.sl-real-copy p{margin-left:auto;margin-right:auto}.sl-real-copy .sl-actions,.sl-real-copy .sl-hero-trust{justify-content:center}.sl-real-crm-hero{max-width:760px;margin:auto}}
+@media(max-width:620px){.sl-opening-real>.sl-container{width:calc(100% - 34px);padding-top:23px}.sl-real-hero{min-height:0;padding:33px 0 30px}.sl-real-copy h1{font-size:clamp(46px,13vw,68px)!important}.sl-real-copy .sl-actions{flex-direction:column;gap:15px}.sl-real-crm-hero{padding:8px;border-radius:13px;transform:none}.sl-real-crm-label{font-size:6px;padding:5px 3px 8px}.sl-real-crm-hero figcaption{font-size:8px;padding:7px 3px 0}}
