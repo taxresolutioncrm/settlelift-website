@@ -45,7 +45,7 @@ for path,page in pages.items():
  if path!=root/'index.html':
   assert 'sl-interior' in path.read_text() and 'sl-page-hero' in path.read_text() and 'sl-page-visual' in path.read_text(),path
  assert 'siteLanguage' in path.read_text(),path
- assert path.read_text().count('/site.js?v=20261115-clarity')==1,(path,'shared Clarity script version missing or duplicated')
+ assert path.read_text().count('/site.js?v=20270101-overhaul')==1,(path,'shared Clarity script version missing or duplicated')
  for value in page.links:
   u=urlsplit(value)
   if u.scheme or u.netloc:continue
