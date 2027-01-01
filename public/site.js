@@ -32,3 +32,24 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')document.que
 const menuToggle=document.querySelector('.menu-toggle'),mainNavigation=document.querySelector('#main-navigation');
 function closeNavigation(){if(!menuToggle||!mainNavigation)return;menuToggle.setAttribute('aria-expanded','false');mainNavigation.classList.remove('open')}
 if(menuToggle&&mainNavigation){menuToggle.addEventListener('click',()=>{const open=menuToggle.getAttribute('aria-expanded')!=='true';menuToggle.setAttribute('aria-expanded',String(open));mainNavigation.classList.toggle('open',open)});mainNavigation.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeNavigation));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuToggle.getAttribute('aria-expanded')==='true'){closeNavigation();menuToggle.focus()}});document.addEventListener('click',e=>{if(!mainNavigation.contains(e.target)&&!menuToggle.contains(e.target))closeNavigation()})}
+
+
+/* Sitewide motion layer: progressive enhancement only; content stays visible if JS is unavailable. */
+(function(){
+  const targets=document.querySelectorAll('main > section, .sl-capability-item, .sl-proof-card, .sl-feature-proof, .sl-platform-links, .sl-analytics-chart, .sl-network');
+  if(!targets.length)return;
+  targets.forEach((node,index)=>{node.classList.add('sl-reveal');node.style.transitionDelay=(Math.min(index,8)*45)+'ms'});
+  if(!('IntersectionObserver' in window)){targets.forEach(node=>node.classList.add('sl-visible'));return}
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('sl-visible');observer.unobserve(entry.target)}})
+  },{threshold:.12,rootMargin:'0px 0px -40px'});
+  targets.forEach(node=>observer.observe(node));
+  const hero=document.querySelector('.sl-opening');
+  if(hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    hero.addEventListener('pointermove',event=>{
+      const rect=hero.getBoundingClientRect();
+      hero.style.setProperty('--sl-pointer-x',((event.clientX-rect.left)/rect.width*100)+'%');
+      hero.style.setProperty('--sl-pointer-y',((event.clientY-rect.top)/rect.height*100)+'%');
+    },{passive:true});
+  }
+})();
