@@ -275,3 +275,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 @keyframes slPulse{0%,100%{transform:translate(-50%,-50%) scale(.92);opacity:.7}50%{transform:translate(-50%,-50%) scale(1.08);opacity:1}}
 @keyframes slOrbit{to{transform:translate(-50%,-50%) rotate(342deg)}}
 @media(max-width:720px){.sl-hero-visual-clean{min-height:390px;border-radius:24px}.sl-visual-head,.sl-visual-foot{left:18px;right:18px;font-size:8px}.sl-visual-field{inset:54px 0 48px}.sl-visual-core{width:145px;height:145px}.sl-visual-core strong{font-size:17px}.sl-visual-ring-one{width:270px;height:150px}.sl-visual-ring-two{width:210px;height:290px}.sl-visual-tag{padding:8px 10px;font-size:10px}.sl-visual-tag-a{left:4%;top:14%}.sl-visual-tag-b{right:4%;top:24%}.sl-visual-tag-c{left:4%;bottom:18%}.sl-visual-tag-d{right:4%;bottom:10%}}
+
+/* Remove legacy proof strip if an older HTML edge copy is still cached */
+.sl-visual-foot,.sl-hero-proofbar{display:none!important}
